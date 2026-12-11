@@ -1,0 +1,78 @@
+filters:
+  and:
+    - file.inFolder("People")
+    - type == "person"
+formulas:
+  days_since_contact: if(last_contact, (now() - date(last_contact)).days, "")
+properties:
+  note.role:
+    displayName: Role
+  note.company:
+    displayName: Company
+  note.relationship:
+    displayName: Relationship
+  note.channel:
+    displayName: Channel
+  note.shared_topics:
+    displayName: Shared topics
+  note.last_contact:
+    displayName: Last contact
+  note.meeting_count:
+    displayName: Meetings
+  note.met_through:
+    displayName: Met through
+  note.since:
+    displayName: Since
+  formula.days_since_contact:
+    displayName: Days since contact
+views:
+  - type: table
+    name: Everyone
+    order:
+      - file.name
+      - role
+      - company
+      - relationship
+      - last_contact
+      - meeting_count
+    sort:
+      - property: last_contact
+        direction: DESC
+  - type: table
+    name: Needs review
+    filters:
+      and:
+        - review == true
+    order:
+      - file.name
+      - role
+      - company
+      - since
+      - note_status
+    sort:
+      - property: since
+        direction: DESC
+  - type: table
+    name: Cooling down
+    filters:
+      and:
+        - last_contact
+        - formula.days_since_contact > 90
+    order:
+      - file.name
+      - relationship
+      - last_contact
+      - formula.days_since_contact
+    sort:
+      - property: last_contact
+        direction: ASC
+  - type: table
+    name: Network
+    order:
+      - file.name
+      - relationship
+      - met_through
+      - shared_topics
+    sort:
+      - property: file.name
+        direction: ASC

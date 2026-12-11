@@ -1,0 +1,24 @@
+{
+  "name": "meeting-notes-obsidian",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Turns Fathom and Wispr Flow recordings into Obsidian notes with Claude, with a follow-up question loop through Grokbot.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "os": [
+    "darwin"
+  ],
+  "scripts": {
+    "setup": "node bin/setup.mjs",
+    "start": "node bin/process-meetings.mjs",
+    "dry-run": "node bin/process-meetings.mjs --dry-run",
+    "install-agent": "node bin/install-agent.mjs",
+    "uninstall-agent": "node bin/install-agent.mjs --uninstall",
+    "test": "MEETING_NOTES_CONFIG=test/fixtures/config.json node --test 'test/*.test.mjs'",
+    "sync": "node bin/sync-crm.mjs",
+    "notify": "node bin/grokbot-notify.mjs"
+  },
+  "license": "MIT"
+}

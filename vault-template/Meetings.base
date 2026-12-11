@@ -1,0 +1,42 @@
+filters:
+  and:
+    - file.inFolder("Meetings")
+    - type == "meeting"
+properties:
+  note.date:
+    displayName: Date
+  note.summary:
+    displayName: Summary
+  note.people:
+    displayName: People
+  note.duration_min:
+    displayName: Minutes
+  note.topics:
+    displayName: Topics
+  note.note_status:
+    displayName: Status
+views:
+  - type: table
+    name: All
+    order:
+      - file.name
+      - date
+      - people
+      - summary
+      - duration_min
+    sort:
+      - property: date
+        direction: DESC
+  - type: table
+    name: Waiting on answers
+    filters:
+      and:
+        - note_status == "pending-answer"
+    order:
+      - file.name
+      - date
+      - people
+      - summary
+    sort:
+      - property: date
+        direction: DESC

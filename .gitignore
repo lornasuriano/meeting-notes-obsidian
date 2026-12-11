@@ -1,0 +1,16 @@
+# Personal configuration. The template is config.example.json.
+config.json
+
+# Webhook secrets. The template is .env.example.
+.env
+
+# Runtime data: logs, run state, saved transcripts, answers and webhook
+# records. All of it contains meeting content and never gets committed.
+logs/
+state/
+
+# Local Claude Code settings.
+.claude/settings.local.json
+
+node_modules/
+.DS_Store

@@ -1,0 +1,34 @@
+{
+  "vaultPath": "/Users/you/Documents/My Vault",
+
+  "ownerName": "Alex",
+  "aliases": ["Alex", "Alex Smith"],
+
+  "timezone": "America/New_York",
+  "language": "English",
+  "model": "claude-opus-5-5",
+
+  "sources": {
+    "fathom": { "enabled": true, "aliases": ["Acme Inc"] },
+    "wispr": { "enabled": true, "aliases": [] }
+  },
+
+  "personQuestions": {
+    "role": true,
+    "company": true,
+    "location": true,
+    "aliases": true,
+    "met_through": true,
+    "relationship": true,
+    "channel": true,
+    "projects": true,
+    "pending": true,
+    "next_step": true,
+    "corrections": true,
+    "money": false,
+    "brings": false,
+    "before_you_talk": false,
+    "sensitive": false,
+    "contact": false
+  }
+}
